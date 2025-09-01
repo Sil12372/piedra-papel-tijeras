@@ -1,5 +1,17 @@
 import { useState } from 'react';
 
+export function getResult(player, computer) {
+  if (player === computer) return 'Empate';
+  if (
+    (player === 'piedra' && computer === 'tijera') ||
+    (player === 'papel' && computer === 'piedra') ||
+    (player === 'tijera' && computer === 'papel')
+  ) {
+    return 'Jugador gana';
+  }
+  return 'Computadora gana';
+}
+
 export default function useGameLogic() {
   const options = ['piedra', 'papel', 'tijera'];
   const [playerChoice, setPlayerChoice] = useState(null);
@@ -19,19 +31,7 @@ export default function useGameLogic() {
     } else if (outcome === 'Computadora gana') {
       setScore({ ...score, computer: score.computer + 1 });
     }
-  };
-
-  const getResult = (player, computer) => {
-    if (player === computer) return 'Empate';
-    if (
-      (player === 'piedra' && computer === 'tijera') ||
-      (player === 'papel' && computer === 'piedra') ||
-      (player === 'tijera' && computer === 'papel')
-    ) {
-      return 'Jugador gana';
-    }
-    return 'Computadora gana';
-  };
+  }
 
   return { playerChoice, computerChoice, result, score, play };
 }
